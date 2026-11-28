@@ -20,6 +20,7 @@ type EducationItem = {
   location: string | null;
   graduation_date: string;
   highlights: string | null;
+  document_url: string | null;
 };
 
 type ExperienceItem = {
@@ -468,29 +469,46 @@ async function PortfolioPageContent() {
           {education.length === 0 ? (
             <EmptyCard table="education" message="No education entries yet" />
           ) : (
-            <div className="grid gap-5 sm:grid-cols-2">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {education.map((edu) => (
                 <article
                   key={edu.id}
-                  className="rounded-2xl border border-blue-100 bg-white p-6 shadow-xs transition hover:border-blue-300 hover:shadow-md"
+                  className="flex flex-col justify-between rounded-2xl border border-blue-100 bg-white p-6 shadow-xs transition hover:border-blue-300 hover:shadow-md"
                 >
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <h3 className="text-lg font-semibold text-slate-900">
-                        {edu.institution}
-                      </h3>
-                      <p className="mt-1 text-sm font-medium text-blue-700">
-                        {edu.degree}
-                      </p>
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-800">
+                        {edu.graduation_date}
+                      </span>
+                      {edu.location && (
+                        <span className="text-xs font-medium text-slate-500">
+                          {edu.location}
+                        </span>
+                      )}
                     </div>
-                    <span className="shrink-0 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-800">
-                      {edu.graduation_date}
-                    </span>
-                  </div>
-                  {edu.location && (
-                    <p className="mt-3 text-xs font-medium text-slate-500">
-                      {edu.location}
+                    <h3 className="mt-4 text-lg font-semibold text-slate-900">
+                      {edu.institution}
+                    </h3>
+                    <p className="mt-1 text-sm font-medium text-blue-700">
+                      {edu.degree}
                     </p>
+                    {edu.highlights && (
+                      <p className="mt-3 text-sm leading-relaxed text-slate-600">
+                        {edu.highlights}
+                      </p>
+                    )}
+                  </div>
+                  {edu.document_url && (
+                    <div className="mt-5 pt-4 border-t border-slate-100">
+                      <a
+                        href={edu.document_url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition hover:text-blue-800"
+                      >
+                        View Degree Certificate (PDF) →
+                      </a>
+                    </div>
                   )}
                 </article>
               ))}
@@ -547,7 +565,7 @@ async function PortfolioPageContent() {
                       {item.title}
                     </h3>
                     {item.summary && (
-                      <p className="text-sm leading-relaxed text-slate-600">
+                      <p className="text-sm leading-relaxed text-slate-600 whitespace-pre-line">
                         {item.summary}
                       </p>
                     )}
@@ -561,7 +579,9 @@ async function PortfolioPageContent() {
                         rel="noreferrer"
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 transition hover:text-blue-800"
                       >
-                        View details
+                        {item.link.toLowerCase().endsWith(".pdf")
+                          ? "Read Paper (PDF)"
+                          : "View details"}
                         <span
                           aria-hidden="true"
                           className="transition group-hover:translate-x-0.5"
