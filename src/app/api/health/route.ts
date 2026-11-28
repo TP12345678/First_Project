@@ -4,7 +4,9 @@ import { createClient } from "@/lib/supabase/server";
 export async function GET() {
   try {
     const supabase = await createClient();
-    const [exp, ach, skl, lrn] = await Promise.all([
+    const [prof, edu, exp, ach, skl, lrn] = await Promise.all([
+      supabase.from("profile").select("id", { count: "exact", head: true }),
+      supabase.from("education").select("id", { count: "exact", head: true }),
       supabase.from("experience").select("id", { count: "exact", head: true }),
       supabase.from("achievements").select("id", { count: "exact", head: true }),
       supabase.from("skills").select("id", { count: "exact", head: true }),
@@ -13,7 +15,8 @@ export async function GET() {
         .select("id", { count: "exact", head: true }),
     ]);
 
-    const firstError = exp.error || ach.error || skl.error || lrn.error;
+    const firstError =
+      prof.error || edu.error || exp.error || ach.error || skl.error || lrn.error;
     if (firstError) {
       return NextResponse.json(
         { status: "error", supabase: "query_failed", error: firstError.message },
@@ -25,6 +28,8 @@ export async function GET() {
       status: "ok",
       supabase: "connected",
       counts: {
+        profile: prof.count ?? 0,
+        education: edu.count ?? 0,
         experience: exp.count ?? 0,
         achievements: ach.count ?? 0,
         skills: skl.count ?? 0,

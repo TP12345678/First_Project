@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Portfolio | Experience, Achievements & Learning",
+  title: "Tushitha Prakash | Portfolio",
   description:
-    "Personal portfolio showcasing my experience, achievements, skills, and what I am currently learning.",
+    "Portfolio of Tushitha Prakash — Associate Software Engineer & Computer Science (AI) student showcasing experience, achievements, skills, education, and ongoing learning.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
