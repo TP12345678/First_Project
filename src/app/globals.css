@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f8fbff;
-  --foreground: #0f172a;
+  --background: #ffffff;
+  --surface: #f4f8ff;
+  --foreground: #0b1930;
+  --accent: #1d4ed8;
 }
 
 @theme inline {
@@ -19,9 +21,87 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
+  overflow-x: hidden;
 }
 
-.hero-grid {
-  background-image: radial-gradient(rgba(37, 99, 235, 0.1) 1px, transparent 1px);
-  background-size: 24px 24px;
+/* Subtle architectural grid for hero */
+.hero-mesh {
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(37, 99, 235, 0.11), transparent 44%),
+    radial-gradient(circle at 86% 18%, rgba(56, 189, 248, 0.14), transparent 40%),
+    radial-gradient(circle at 75% 82%, rgba(29, 78, 216, 0.08), transparent 45%);
+}
+
+.dot-pattern {
+  background-image: radial-gradient(rgba(29, 78, 216, 0.12) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Smooth entrance & ambient animations */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes orbDrift {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate(16px, -14px) scale(1.06);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-orb-drift {
+  animation: orbDrift 11s ease-in-out infinite;
+}
+
+.delay-100 {
+  animation-delay: 100ms;
+}
+
+.delay-200 {
+  animation-delay: 200ms;
+}
+
+.delay-300 {
+  animation-delay: 300ms;
+}
+
+.delay-400 {
+  animation-delay: 400ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-float-slow,
+  .animate-orb-drift {
+    animation: none !important;
+  }
 }
